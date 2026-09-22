@@ -7,12 +7,17 @@ export const Hero: React.FC = () => {
     <section className="relative min-h-[85vh] sm:min-h-screen flex items-center justify-center pt-36 sm:pt-44 md:pt-48 pb-16 sm:pb-20 overflow-hidden bg-[#07080a]">
       
       {/* Background Image Layer - Maximum Sharpness & Native Quality */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-[#07080a]">
+      <div 
+        className="absolute inset-0 z-0 overflow-hidden bg-[#07080a] bg-cover bg-center"
+        style={{
+          backgroundImage: `url("https://i.ibb.co/HjxcdCW/Chat-GPT-Image-2-de-set-de-2026-09-33-17.png")`
+        }}
+      >
         <img
           src="https://i.ibb.co/HjxcdCW/Chat-GPT-Image-2-de-set-de-2026-09-33-17.png"
           alt="Formação de operadores de máquinas pesadas"
           loading="eager"
-          decoding="async"
+          decoding="sync"
           fetchPriority="high"
           className="w-full h-full object-cover object-center"
           referrerPolicy="no-referrer"
@@ -26,7 +31,7 @@ export const Hero: React.FC = () => {
         
         {/* Grand Centered Official Logo */}
         <motion.div
-          initial={{ opacity: 0, y: -20, scale: 0.95 }}
+          initial={false}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8 }}
           className="flex justify-center mb-8 sm:mb-12"

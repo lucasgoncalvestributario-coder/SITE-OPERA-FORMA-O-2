@@ -9,11 +9,39 @@ import { OFFICIAL_LOGO_URL } from './LoadingScreen';
 export const GallerySection: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeMobileIndex, setActiveMobileIndex] = useState<number>(0);
-  const [isModalImageLoading, setIsModalImageLoading] = useState<boolean>(false);
   
   const touchStartXRef = useRef<number | null>(null);
   const touchEndXRef = useRef<number | null>(null);
   const mobileScrollRef = useRef<HTMLDivElement>(null);
+
+  // Preload gallery items during browser idle time so initial Hero screen is never blocked
+  useEffect(() => {
+    const scheduleGalleryPreload = () => {
+      if ('requestIdleCallback' in window) {
+        (window as any).requestIdleCallback(() => {
+          GALLERY_ITEMS.forEach((item) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = item.image;
+          });
+        }, { timeout: 3500 });
+      } else {
+        setTimeout(() => {
+          GALLERY_ITEMS.forEach((item) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = item.image;
+          });
+        }, 1200);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleGalleryPreload();
+    } else {
+      window.addEventListener('load', scheduleGalleryPreload, { once: true });
+    }
+  }, []);
 
   // Lock background body scroll completely while lightbox is open
   useEffect(() => {
@@ -31,27 +59,12 @@ export const GallerySection: React.FC = () => {
 
   const handleNext = useCallback(() => {
     if (selectedIndex === null) return;
-    setIsModalImageLoading(true);
     setSelectedIndex((prev) => (prev! + 1) % GALLERY_ITEMS.length);
   }, [selectedIndex]);
 
   const handlePrev = useCallback(() => {
     if (selectedIndex === null) return;
-    setIsModalImageLoading(true);
     setSelectedIndex((prev) => (prev! - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
-  }, [selectedIndex]);
-
-  // Preload adjacent images when modal is open for instantaneous navigation
-  useEffect(() => {
-    if (selectedIndex === null) return;
-    setIsModalImageLoading(false);
-    const nextIdx = (selectedIndex + 1) % GALLERY_ITEMS.length;
-    const prevIdx = (selectedIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
-    
-    const imgNext = new Image();
-    imgNext.src = GALLERY_ITEMS[nextIdx].image;
-    const imgPrev = new Image();
-    imgPrev.src = GALLERY_ITEMS[prevIdx].image;
   }, [selectedIndex]);
 
   useEffect(() => {
@@ -167,9 +180,9 @@ export const GallerySection: React.FC = () => {
                 <img
                   src={item.image}
                   alt="Foto Opera Formação"
-                  loading={idx < 3 ? 'eager' : 'lazy'}
-                  decoding={idx < 3 ? 'sync' : 'async'}
-                  fetchPriority={idx < 2 ? 'high' : 'auto'}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'auto' : 'low'}
                   className="w-full h-full object-cover select-none filter contrast-[1.02]"
                   referrerPolicy="no-referrer"
                 />
@@ -179,7 +192,7 @@ export const GallerySection: React.FC = () => {
                   <img
                     src={OFFICIAL_LOGO_URL}
                     alt="Opera Formação"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className="h-6 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] filter brightness-110"
                     referrerPolicy="no-referrer"
@@ -243,8 +256,14 @@ export const GallerySection: React.FC = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: idx * 0.025 }}
+              onMouseEnter={() => {
+                const img = new Image();
+                img.src = item.image;
+                if ('decode' in img) {
+                  img.decode().catch(() => {});
+                }
+              }}
               onClick={() => {
-                setIsModalImageLoading(false);
                 setSelectedIndex(idx);
               }}
               className="group relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden bg-[#11131a] border border-amber-500/25 hover:border-amber-400 cursor-pointer shadow-md hover:shadow-[0_8px_30px_rgba(212,175,55,0.3)] transition-all duration-300 transform active:scale-95"
@@ -252,9 +271,9 @@ export const GallerySection: React.FC = () => {
               <img
                 src={item.image}
                 alt="Foto Opera Formação"
-                loading={idx < 6 ? 'eager' : 'lazy'}
-                decoding={idx < 6 ? 'sync' : 'async'}
-                fetchPriority={idx < 4 ? 'high' : 'auto'}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
                 className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500 select-none filter contrast-[1.02] brightness-95 group-hover:brightness-100"
                 referrerPolicy="no-referrer"
               />
@@ -264,7 +283,7 @@ export const GallerySection: React.FC = () => {
                 <img
                   src={OFFICIAL_LOGO_URL}
                   alt="Opera Formação"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="h-7 md:h-8 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] filter brightness-110"
                   referrerPolicy="no-referrer"
@@ -293,6 +312,7 @@ export const GallerySection: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.12 }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-between p-3 sm:p-6 bg-black/95 backdrop-blur-xl overflow-hidden overscroll-contain"
           >
             {/* Backdrop click to close */}
@@ -374,15 +394,20 @@ export const GallerySection: React.FC = () => {
                   />
                 </div>
 
-                <img
-                  key={currentImage.image}
-                  src={currentImage.image}
-                  alt="Foto Opera Formação"
-                  decoding="sync"
-                  loading="eager"
-                  className="max-h-[72vh] sm:max-h-[76vh] w-auto max-w-full object-contain select-none transition-opacity duration-200"
-                  referrerPolicy="no-referrer"
-                />
+                {GALLERY_ITEMS.map((item, idx) => (
+                  <img
+                    key={item.id}
+                    src={item.image}
+                    alt="Foto Opera Formação"
+                    decoding="async"
+                    loading="eager"
+                    fetchPriority={idx === selectedIndex ? 'high' : 'auto'}
+                    className={`max-h-[72vh] sm:max-h-[76vh] w-auto max-w-full object-contain select-none transition-opacity duration-150 ${
+                      idx === selectedIndex ? 'block opacity-100' : 'hidden opacity-0 pointer-events-none'
+                    }`}
+                    referrerPolicy="no-referrer"
+                  />
+                ))}
 
                 {/* Prev Button */}
                 <button
