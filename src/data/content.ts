@@ -215,6 +215,18 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: 'https://i.ibb.co/RpjCJFdF/Raquel.jpg',
   },
   {
+    id: 'goncalves',
+    name: 'Gonçalves',
+    role: 'Coordenador',
+    image: 'https://i.ibb.co/d490Z6RD/Gon-alves.jpg',
+  },
+  {
+    id: 'amanda-coordenadora',
+    name: 'Amanda',
+    role: 'Coordenadora',
+    image: 'https://i.ibb.co/7Tgh5tt/Amanda-home-office-1.jpg',
+  },
+  {
     id: 'karol',
     name: 'Karol',
     role: 'Secretária',
@@ -252,7 +264,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'huilian',
-    name: 'Huilian',
+    name: 'Huillian',
     role: 'Consultor Comercial',
     image: 'https://i.ibb.co/Mk8sSzrq/huilian.jpg',
   },
