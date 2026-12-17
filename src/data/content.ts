@@ -206,6 +206,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     id: 'lucas',
     name: 'Lucas',
     role: 'Coordenador',
+    image: 'https://i.ibb.co/tTP2FhMJ/Lucas.jpg',
   },
   {
     id: 'raquel',
