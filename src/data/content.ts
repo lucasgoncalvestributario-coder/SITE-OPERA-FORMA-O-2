@@ -1,4 +1,4 @@
-import { CourseItem, CityLocation, GalleryItem } from '../types';
+import { CourseItem, CityLocation, GalleryItem, TeamMember } from '../types';
 
 export const COMPANY_INFO = {
   name: 'Opera Formação',
@@ -194,6 +194,74 @@ export const DIRECTOR_INFO = {
     { label: 'Cidades Atendidas', value: '26 Cidades' },
   ],
 };
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'amanda',
+    name: 'Amanda',
+    role: 'Supervisora Comercial',
+    image: 'https://i.ibb.co/BHbLXR3J/Amanda.jpg',
+  },
+  {
+    id: 'lucas',
+    name: 'Lucas',
+    role: 'Coordenador',
+  },
+  {
+    id: 'raquel',
+    name: 'Raquel',
+    role: 'Coordenadora',
+    image: 'https://i.ibb.co/RpjCJFdF/Raquel.jpg',
+  },
+  {
+    id: 'karol',
+    name: 'Karol',
+    role: 'Secretária',
+    image: 'https://i.ibb.co/jPfdDrZc/Karol.jpg',
+  },
+  {
+    id: 'emilly',
+    name: 'Emilly',
+    role: 'Secretária',
+    image: 'https://i.ibb.co/PGXdDnZz/Emilly.jpg',
+  },
+  {
+    id: 'emmannuely',
+    name: 'Emmannuely',
+    role: 'Consultora Comercial',
+    image: 'https://i.ibb.co/N2GqPf9j/Emmannuely.jpg',
+  },
+  {
+    id: 'nicolle',
+    name: 'Nicolle',
+    role: 'Consultora Comercial',
+    image: 'https://i.ibb.co/d4FJkJkn/Nicolle.jpg',
+  },
+  {
+    id: 'micael',
+    name: 'Micael',
+    role: 'Consultor Comercial',
+    image: 'https://i.ibb.co/LdHffqsP/Micael.jpg',
+  },
+  {
+    id: 'izabela',
+    name: 'Izabela',
+    role: 'Consultora Comercial',
+    image: 'https://i.ibb.co/hx5zbLJp/Izabela.jpg',
+  },
+  {
+    id: 'huilian',
+    name: 'Huilian',
+    role: 'Consultor Comercial',
+    image: 'https://i.ibb.co/Mk8sSzrq/huilian.jpg',
+  },
+  {
+    id: 'raul',
+    name: 'Raul',
+    role: 'Consultor Comercial',
+    image: 'https://i.ibb.co/pBYY062c/raul.jpg',
+  },
+];
 
 export const TESTIMONIALS_DATA = [
   {

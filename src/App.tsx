@@ -8,6 +8,7 @@ import { MachinesSection } from './components/MachinesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { LearningGuaranteeSection } from './components/LearningGuaranteeSection';
 import { DirectorSection } from './components/DirectorSection';
+import { TeamSection } from './components/TeamSection';
 import { LocationsSection } from './components/LocationsSection';
 import { FAQSection } from './components/FAQSection';
 import { ContactFooter } from './components/ContactFooter';
@@ -35,6 +36,7 @@ export default function App() {
           <TrustStatsBar />
           <WelcomeVideoSection />
           <GallerySection />
+          <TeamSection />
           <MachinesSection />
           <TestimonialsSection />
           <LearningGuaranteeSection />

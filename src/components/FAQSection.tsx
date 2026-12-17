@@ -15,28 +15,28 @@ export const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="relative py-28 bg-[#f5f4ef] text-slate-900 overflow-hidden border-t-2 border-slate-200">
+    <section className="relative py-28 bg-[#07080a] text-white overflow-hidden border-t border-amber-500/20">
       
       {/* Lighting */}
-      <div className="absolute top-1/2 right-10 w-[400px] h-[400px] bg-amber-200/20 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 right-10 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:30px_30px] opacity-40 pointer-events-none" />
-      <DustParticles theme="light" density="low" />
+      <div className="absolute inset-0 bg-[radial-gradient(#d4af37_1px,transparent_1px)] [background-size:30px_30px] opacity-10 pointer-events-none" />
+      <DustParticles theme="dark" density="low" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 uppercase font-display tracking-tight">
-            Perguntas <span className="text-amber-600">Frequentes</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white font-team-display tracking-tight">
+            Perguntas <span className="text-amber-400">Frequentes</span>
           </h2>
 
-          <p className="text-slate-600 text-sm sm:text-base mt-3 font-body">
+          <p className="text-gray-300 text-sm sm:text-base mt-3 font-team-body">
             Tudo o que você precisa saber antes de iniciar seu treinamento na Opera Formação.
           </p>
 
-          <div className="w-24 h-1.5 bg-gradient-to-r from-amber-500 to-yellow-500 mx-auto mt-4 rounded-full shadow-sm"></div>
+          <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-yellow-400 mx-auto mt-4 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.5)]"></div>
         </div>
 
         {/* FAQ Accordion List */}
@@ -46,16 +46,16 @@ export const FAQSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-500 transition overflow-hidden shadow-lg"
+                className="rounded-2xl bg-[#0e1017] border border-amber-500/25 hover:border-amber-400 transition overflow-hidden shadow-lg"
               >
                 <button
                   onClick={() => toggleFAQ(idx)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                 >
-                  <span className="text-base sm:text-lg font-black text-slate-900 uppercase font-display tracking-wide">
+                  <span className="text-base sm:text-lg font-bold text-white font-team-display tracking-tight">
                     {item.question}
                   </span>
-                  <div className={`p-2.5 rounded-xl transition-all duration-300 ${isOpen ? 'rotate-180 bg-slate-900 text-amber-400' : 'bg-amber-100 text-amber-800'}`}>
+                  <div className={`p-2.5 rounded-xl transition-all duration-300 flex-shrink-0 ${isOpen ? 'rotate-180 bg-amber-400 text-black' : 'bg-amber-500/15 text-amber-400'}`}>
                     <ChevronDown className="w-5 h-5" />
                   </div>
                 </button>
@@ -68,7 +68,7 @@ export const FAQSection: React.FC = () => {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <div className="p-6 pt-0 text-slate-700 text-sm sm:text-base leading-relaxed border-t border-slate-100 mt-2 font-body font-medium">
+                      <div className="p-6 pt-0 text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/10 mt-2 font-team-body">
                         {item.answer}
                       </div>
                     </motion.div>
@@ -80,17 +80,17 @@ export const FAQSection: React.FC = () => {
         </div>
 
         {/* Still have questions banner */}
-        <div className="mt-16 p-8 rounded-3xl bg-slate-950 text-white border-2 border-slate-900 text-center space-y-4 shadow-2xl">
-          <h4 className="text-xl sm:text-2xl font-black text-white uppercase font-display tracking-wide">
+        <div className="mt-16 p-8 rounded-3xl bg-[#0e1017] text-white border border-amber-500/30 text-center space-y-4 shadow-2xl">
+          <h4 className="text-xl sm:text-2xl font-bold text-white font-team-display tracking-tight">
             Ainda tem alguma dúvida específica?
           </h4>
-          <p className="text-slate-300 text-xs sm:text-sm font-body max-w-xl mx-auto">
+          <p className="text-gray-300 text-xs sm:text-sm font-team-body max-w-xl mx-auto">
             Nossa equipe de atendimento no WhatsApp está disponível diariamente das 07h30 às 00h para te ajudar.
           </p>
           <button
             onClick={() => openWhatsAppSurvey('Olá! Estava visualizando o FAQ da Opera Formação e tenho uma dúvida.')}
             type="button"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-[0_0_25px_rgba(212,175,55,0.4)] transition font-display transform hover:scale-105 cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-[0_0_25px_rgba(212,175,55,0.4)] transition font-team-display transform hover:scale-105 cursor-pointer"
           >
             <WhatsAppIcon className="w-5 h-5 text-black" />
             <span>Falar com Atendente Agora</span>

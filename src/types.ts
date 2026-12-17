@@ -35,3 +35,10 @@ export interface DifferentialItem {
   iconName: string;
   badge: string;
 }
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  image?: string;
+}
